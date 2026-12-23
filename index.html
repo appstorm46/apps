@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android apps by Kaleem</title>
+<meta name="description" content="Download and update Android apps by Kaleem.">
+<meta property="og:title" content="Android apps by Kaleem">
+<meta property="og:description" content="Download the latest versions here.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#eef7f1);--soft:light-dark(#51555c,#a9bab0);--mist:light-dark(#eafaf2,#10251a);--line:light-dark(#d5dcd8,#29402f);--go:light-dark(#007a47,#3ddc97);--ongo:light-dark(#fff,#04140c);--warn:light-dark(#ffe9a8,#4a3a07)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-wrap:break-word}
+main,footer{max-width:680px;margin:auto;padding:20px 16px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0;font-weight:500}
+p,ul,ol{margin:0}ul,ol{padding-left:22px}a{color:var(--go)}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.top{background:light-dark(#00a862,#00613a);color:light-dark(#0b0b10,#fff)}.top div{max-width:680px;margin:auto;padding:36px 16px}.top h1{font-size:34px}.top p{margin-top:6px}
+.app{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.app h2{font-size:21px}.app p{color:var(--soft)}.app b{margin-left:auto;flex:none;color:var(--go);font-weight:600}
+.ic{flex:none;width:72px;height:72px;border-radius:17px;display:grid;place-items:center;color:#fff;font:500 32px "Space Grotesk",sans-serif;overflow:hidden}.ic img{width:100%;height:100%;display:block}
+.back{display:inline-block;padding:10px 0;min-height:44px}
+.hd{display:flex;gap:18px;align-items:center;margin:6px 0 20px}.hd .ic{width:92px;height:92px;border-radius:21px}.hd h1{font-size:30px}.hd p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin-bottom:20px}.facts b{display:block}.facts span{font-size:14px;color:var(--soft)}.facts div+div{border-left:1px solid var(--line)}
+.st{border-radius:14px;padding:13px 16px;margin-bottom:14px;background:var(--mist)}.st.up{background:var(--warn)}.st b{display:block}
+.big{display:grid;place-items:center;min-height:52px;border-radius:26px;background:var(--go);color:var(--ongo);font-weight:600;font-size:17px;text-decoration:none}
+.sub{color:var(--soft);font-size:14px;margin-top:8px;text-align:center}
+section{margin-top:28px}section h2{font-size:21px;margin-bottom:8px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}.shots img{height:380px;border-radius:14px;scroll-snap-align:start;border:1px solid var(--line)}
+.ver{border-top:1px solid var(--line);padding:13px 0}.ver span{float:right;color:var(--soft);font-size:14px}.ver ul{color:var(--soft)}
+footer{color:var(--soft);font-size:14px;padding-block:28px}
+</style></head><body>
+<div id="page"><main><p>Loading…</p></main></div>
+<noscript><main><p>Please turn on JavaScript to see the apps.</p></main></noscript>
+<script>
+{
+const $p=document.getElementById('page'),q=new URLSearchParams(location.search);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const color=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#007a47';
+const day=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?'':x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const list=n=>n?.length?`<ul>${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+const icon=a=>`<div class="ic" style="background:${color(a.color)}"><img src="icons/${esc(a.id)}.png" alt="" data-l="${esc(a.name[0])}"></div>`;
+const newest=a=>[...(a.releases||[])].sort((x,y)=>y.build-x.build);
+const android=/Android/i.test(navigator.userAgent);
+
+function home(d){
+ document.title=`Android apps by ${d.developer}`;
+ $p.innerHTML=`<div class="top"><div><h1>Apps by ${esc(d.developer)}</h1><p>Download and update Android apps.</p></div></div><main>${d.apps.map(a=>{
+  const r=newest(a)[0];
+  return `<a class="app" href="?app=${encodeURIComponent(a.id)}">${icon(a)}<div><h2>${esc(a.name)}</h2><p>${esc(a.tagline)}</p><p>${r?'Version '+esc(r.version):'Coming soon'}</p></div>${r?'<b>Get</b>':''}</a>`}).join('')}</main><footer>These apps are for Android phones.</footer>`;
+}
+function detail(d,a){
+ const rs=newest(a),r=rs[0],have=parseInt(q.get('have'),10)||0;
+ document.title=a.name;
+ let act='<div class="st"><b>Coming soon</b>The first version has not been released yet.</div>';
+ if(r){
+  const mine=rs.find(x=>x.build===have),btn=t=>`<a class="big" id="dl" href="${esc(/^https:\/\//.test(r.apk)?r.apk:'#')}">${t}</a><p class="sub">${esc(r.sizeMB)} MB · Android ${esc(r.android||'7.0')} or newer</p>`;
+  if(have&&have<r.build)act=`<div class="st up"><b>Update available</b>${mine?`You have ${esc(mine.version)}. `:''}The latest version is ${esc(r.version)}.</div>${btn('Update to '+esc(r.version))}`;
+  else if(have)act=`<div class="st"><b>You’re up to date</b>You have the latest version of ${esc(a.name)}.</div>`;
+  else act=(android?'':'<div class="st"><b>For Android phones</b>Open this page on your phone to install the app.</div>')+btn('Download '+esc(r.version));
+ }
+ $p.innerHTML=`<main><a class="back" href="./">All apps</a><div class="hd">${icon(a)}<div><h1>${esc(a.name)}</h1><p>${esc(a.tagline)}</p><p>By ${esc(d.developer)}</p></div></div>
+ ${r?`<div class="facts"><div><b>${esc(r.version)}</b><span>Version</span></div><div><b>${esc(r.sizeMB)} MB</b><span>Size</span></div><div><b>${esc(day(r.date))}</b><span>Updated</span></div></div>`:''}
+ <div id="act">${act}</div>
+ ${a.screenshots?.length?`<section><div class="shots" tabindex="0" aria-label="Screenshots">${a.screenshots.map((s,i)=>`<img src="${esc(s)}" alt="Screenshot ${i+1}">`).join('')}</div></section>`:''}
+ ${r?.notes?.length?`<section><h2>What’s new in ${esc(r.version)}</h2>${list(r.notes)}</section>`:''}
+ <section><h2>About this app</h2><p>${esc(a.about||a.tagline)}</p></section>
+ ${r?`<section id="how"><h2>How to install</h2><ol><li>Tap the button above. If the browser asks, choose to download the file.</li><li>Open the downloaded file from the notification or your Downloads.</li><li>If Android asks, allow installs from this browser. This is usually needed only once.</li><li>Tap Install or Update.</li></ol><p style="margin-top:10px">If nothing downloads, open this page in Chrome. When updating, do not uninstall the old app first.</p></section>
+ <section><h2>All versions</h2>${rs.map((x,i)=>`<div class="ver"><span>${esc(day(x.date))}</span><b>${esc(x.version)}</b>${i?'':' · Latest'}${list(x.notes)}</div>`).join('')}</section>`:''}</main><footer>By ${esc(d.developer)}</footer>`;
+ document.getElementById('dl')?.addEventListener('click',()=>setTimeout(()=>{
+  document.getElementById('act').insertAdjacentHTML('beforeend',document.getElementById('nx')?'':'<div class="st" id="nx" style="margin-top:14px"><b>Download started</b>When it finishes, open the file from the notification and tap Install or Update.</div>')},400));
+}
+fetch('apps.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ const id=q.get('app'),a=d.apps.find(x=>x.id===id);
+ a?detail(d,a):home(d);
+ document.querySelectorAll('.ic img').forEach(i=>{const f=()=>{i.parentNode.textContent=i.dataset.l};i.complete&&!i.naturalWidth?f():i.onerror=f});
+}).catch(()=>{$p.innerHTML='<main><h1 style="font-size:26px">The app list could not load</h1><p>Check your internet connection and refresh the page.</p></main>'});
+}
+</script></body></html>

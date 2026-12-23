@@ -1,0 +1,16 @@
+{
+  "developer": "Kaleem",
+  "apps": [
+    {
+      "id": "adnan-fresh",
+      "name": "Adnan Fresh",
+      "package": "com.adnan.adnan_fresh",
+      "tagline": "Fresh fruit and vegetables, delivered",
+      "about": "Order fruit and vegetables from Adnan Fruit Shop. Choose a delivery time, pay on delivery and follow your order in the app.",
+      "color": "#d70f64",
+      "minBuild": 0,
+      "screenshots": [],
+      "releases": []
+    }
+  ]
+}
