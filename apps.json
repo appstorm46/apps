@@ -8,9 +8,22 @@
       "tagline": "Fresh fruit and vegetables, delivered",
       "about": "Order fruit and vegetables from Adnan Fruit Shop. Choose a delivery time, pay on delivery and follow your order in the app.",
       "color": "#d70f64",
-      "minBuild": 0,
+      "minBuild": 4,
       "screenshots": [],
-      "releases": []
+      "releases": [
+        {
+          "version": "4.0.0",
+          "build": 4,
+          "date": "2026-12-23",
+          "sizeMB": 54,
+          "android": "7.0",
+          "apk": "https://github.com/appstorm46/apps/releases/download/adnan-fresh-v4/adnan-fresh-4.0.0.apk",
+          "cert": "2e362f5d2040f7729075ba3c3885fe148252ad9618e23f21cab96d7e43fa5858",
+          "notes": [
+            "Graphics Improved"
+          ]
+        }
+      ]
     }
   ]
 }
